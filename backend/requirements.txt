@@ -1,0 +1,42 @@
+# EchoScan Edge – Backend Dependencies
+# All versions resolved via pip --only-binary=:all: --dry-run on Python 3.14.3
+# No compilation required – all packages have pre-built cp314-win_amd64 wheels.
+#
+# Install with:
+#   venv\Scripts\pip install -r requirements.txt --only-binary=:all:
+# Then separately:
+#   venv\Scripts\pip install librosa==0.11.0 --no-deps
+# (numba, librosa's optional JIT dep, does not support Python 3.14)
+
+# ─── Core Framework ──────────────────────────────────────────────────
+fastapi==0.139.0
+uvicorn[standard]==0.50.0
+python-multipart==0.0.32
+pydantic==2.13.4
+pydantic-settings==2.14.2
+aiofiles==25.1.0
+
+# ─── Signal Processing ───────────────────────────────────────────────
+numpy==2.5.1
+scipy==1.18.0
+soundfile==0.14.0
+
+# ─── librosa runtime deps (numba intentionally excluded) ─────────────
+audioread==3.1.0
+decorator==5.3.1
+joblib==1.5.3
+lazy-loader==0.5
+msgpack==1.2.1
+pooch==1.9.0
+scikit-learn==1.9.0
+soxr==1.1.0
+standard-aifc==3.13.0
+standard-sunau==3.13.0
+
+# ─── AI / ML ─────────────────────────────────────────────────────────
+# tensorflow==2.17.0   ← uncomment when MODEL_BACKEND=tensorflow
+
+# ─── Development / Testing ───────────────────────────────────────────
+pytest==9.1.1
+pytest-asyncio==1.4.0
+httpx==0.28.1
